@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Material3 Light Palette (Tema Hijau Segar - Food Rescue) -->
+    <color name="md_theme_light_primary">#2E6B3E</color>
+    <color name="md_theme_light_onPrimary">#FFFFFF</color>
+    <color name="md_theme_light_primaryContainer">#B0F3BA</color>
+    <color name="md_theme_light_onPrimaryContainer">#00210B</color>
+    <color name="md_theme_light_secondary">#516351</color>
+    <color name="md_theme_light_onSecondary">#FFFFFF</color>
+    <color name="md_theme_light_secondaryContainer">#D4E8D1</color>
+    <color name="md_theme_light_onSecondaryContainer">#0F1F11</color>
+    <color name="md_theme_light_tertiary">#E67E22</color>
+    <color name="md_theme_light_onTertiary">#FFFFFF</color>
+    <color name="md_theme_light_tertiaryContainer">#FFE0C2</color>
+    <color name="md_theme_light_onTertiaryContainer">#331800</color>
+    <color name="md_theme_light_background">#FBFDF7</color>
+    <color name="md_theme_light_onBackground">#191C19</color>
+    <color name="md_theme_light_surface">#FBFDF7</color>
+    <color name="md_theme_light_onSurface">#191C19</color>
+    <color name="md_theme_light_surfaceVariant">#DEE5D9</color>
+    <color name="md_theme_light_onSurfaceVariant">#424940</color>
+    <color name="md_theme_light_outline">#72796F</color>
+</resources>
