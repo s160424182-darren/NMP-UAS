@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 30, 2026 at 12:55 PM
+-- Generation Time: Nov 30, 2026 at 01:39 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -116,8 +116,10 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `fullname`, `email`, `password`, `phone`) VALUES
-(1, 'Steven', 'steven@ubaya.ac.id', '$2y$10$l7Ke1ABB/zahB7jwvVoCruikofgFU9femCpGhDT7hFx8pjq9GiYAu', '6281234567890'),
-(2, 'Budi', 'budi@ubaya.ac.id', '$2y$10$l7Ke1ABB/zahB7jwvVoCruikofgFU9femCpGhDT7hFx8pjq9GiYAu', '6289876543210');
+(1, 'messi', 'messi@ubaya.ac.id', '$2y$10$l7Ke1ABB/zahB7jwvVoCruikofgFU9femCpGhDT7hFx8pjq9GiYAu', '6281234567890'),
+(2, 'Budi', 'budi@ubaya.ac.id', '$2y$10$l7Ke1ABB/zahB7jwvVoCruikofgFU9femCpGhDT7hFx8pjq9GiYAu', '6289876543210'),
+(3, 'user1', 'user1@gmail.com', '$2y$10$w6.M.6DLvRs8mHMb0OQT3ehpEwRCJAzGleiM.X2lr/MHfAMtG8TPy', '628111222333'),
+(4, 'john', 'john@gmail.com', '$2y$10$g/SHcbs6zEYSUW938ob96uXN982wWnIPnF8Ks/HJK47z2iDF0QvSu', '98372197');
 
 --
 -- Indexes for dumped tables
@@ -177,7 +179,7 @@ ALTER TABLE `offer_items`
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- Constraints for dumped tables
