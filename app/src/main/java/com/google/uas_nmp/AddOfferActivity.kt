@@ -72,13 +72,10 @@ class AddOfferActivity : AppCompatActivity() {
         val address = binding.edtAddress.text.toString().trim()
         val phone = binding.edtPhone.text.toString().trim()
         val imageUrl = binding.edtImageUrl.text.toString().trim()
-
         val category = binding.spinnerCategory.selectedItem.toString()
-
         val pickupMethod = if (binding.radioPickup.isChecked) "Pickup" else "Delivery"
-
-        val isHalal = if (binding.chkHalal.isChecked) 1 else 0
-        val isAvailable = if (binding.chkTersedia.isChecked) 1 else 0
+        val isHalal = binding.chkHalal.isChecked
+        val isAvailable = binding.chkTersedia.isChecked
 
         if (title.isEmpty() || merchant.isEmpty() || priceStr.isEmpty() || date.isEmpty()) {
             Toast.makeText(this, "Judul, Toko, Harga, dan Tanggal wajib diisi!", Toast.LENGTH_SHORT).show()
