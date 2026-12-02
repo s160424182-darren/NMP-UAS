@@ -2,6 +2,7 @@ package com.google.uas_nmp
 
 import android.app.DatePickerDialog
 import android.os.Bundle
+import android.view.View
 import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -10,6 +11,7 @@ import com.android.volley.Response
 import com.android.volley.toolbox.StringRequest
 import com.android.volley.toolbox.Volley
 import com.google.uas_nmp.databinding.ActivityAddOfferBinding
+import com.squareup.picasso.Picasso
 import org.json.JSONObject
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -34,12 +36,34 @@ class AddOfferActivity : AppCompatActivity() {
         binding.btnSubmit.setOnClickListener {
             submitData()
         }
+
+        setSupportActionBar(binding.toolbarAddOffer)
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+
+        binding.btnPreviewImage.setOnClickListener {
+            val url = binding.edtImageUrl.text.toString().trim()
+            if (url.isEmpty()) {
+                Toast.makeText(this, "Masukkan URL gambar dulu", Toast.LENGTH_SHORT).show()
+            } else {
+                binding.imgPreview.visibility = View.VISIBLE
+                Picasso.get()
+                    .load(url)
+                    .placeholder(android.R.drawable.ic_menu_gallery)
+                    .error(android.R.drawable.ic_menu_close_clear_cancel)
+                    .into(binding.imgPreview)
+            }
+        }
     }
 
     private fun setupSpinner() {
         val categories = arrayOf("Bakery", "Makanan Berat", "Minuman", "Snack")
         val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, categories)
         binding.spinnerCategory.adapter = adapter
+    }
+
+    override fun onSupportNavigateUp(): Boolean {
+        finish()
+        return true
     }
 
     private fun setupDatePicker() {
@@ -76,10 +100,19 @@ class AddOfferActivity : AppCompatActivity() {
         val pickupMethod = if (binding.radioPickup.isChecked) "Pickup" else "Delivery"
         val isHalal = binding.chkHalal.isChecked
         val isAvailable = binding.chkTersedia.isChecked
+        val description = binding.edtDescription.text.toString().trim()
+        val items = binding.edtItems.text.toString().trim()
+        val finalDescription = if (description.isEmpty()) "Paket makanan segar layak konsumsi." else description
 
-        if (title.isEmpty() || merchant.isEmpty() || priceStr.isEmpty() || date.isEmpty()) {
-            Toast.makeText(this, "Judul, Toko, Harga, dan Tanggal wajib diisi!", Toast.LENGTH_SHORT).show()
+        if (title.isEmpty() || merchant.isEmpty() || priceStr.isEmpty() || date.isEmpty() || address.isEmpty() || phone.isEmpty()) {
+            Toast.makeText(this, "Judul, Toko, Harga, Tanggal, Alamat, dan No. HP wajib diisi!", Toast.LENGTH_SHORT).show()
             return
+        }
+
+        val finalImageUrl = if (imageUrl.isEmpty()) {
+            "https://picsum.photos/seed/sisarasa/600/400"
+        } else {
+            imageUrl
         }
 
         val url = Config.BASE_URL + "add_offer.php"
@@ -110,12 +143,13 @@ class AddOfferActivity : AppCompatActivity() {
                 params["expired_date"] = date
                 params["address"] = address
                 params["phone"] = phone
-                params["image_url"] = imageUrl
+                params["image_url"] = finalImageUrl
                 params["category"] = category
                 params["pickup_method"] = pickupMethod
-                params["is_halal"] = isHalal.toString()
-                params["is_available"] = isAvailable.toString()
-                params["description"] = "Deskripsi default"
+                params["is_halal"] = if (isHalal) "1" else "0"
+                params["is_available"] = if (isAvailable) "1" else "0"
+                params["description"] = finalDescription
+                params["items"] = items
                 return params
             }
         }

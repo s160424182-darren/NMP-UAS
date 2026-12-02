@@ -33,7 +33,7 @@ if ($result && $result->num_rows > 0) {
             while ($item = $result_items->fetch_assoc()) {
                 $items_array[] = array(
                     "item_name" => $item['item_name'],
-                    "qty" => (int)$item['qty']
+                    "qty" => (string)$item['qty']
                 );
             }
             $stmt->close();

@@ -39,13 +39,11 @@ class DetailActivity : AppCompatActivity() {
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         supportActionBar?.title = "Detail Paket"
 
-        // Baca key dari OfferAdapter ("EXTRA_OFFER_ID") maupun fallback ("offer_id")
         offerId = intent.getIntExtra(EXTRA_OFFER_ID, 0)
         if (offerId == 0) {
             offerId = intent.getIntExtra("offer_id", 0)
         }
 
-        // 1. Tombol Klaim Paket (AlertDialog + Volley POST)
         binding.btnClaim.setOnClickListener {
             val offer = currentOffer
             if (offer == null) {
@@ -71,17 +69,19 @@ class DetailActivity : AppCompatActivity() {
                 .show()
         }
 
-        // 2. Implicit Intent: Chat Penjual via WhatsApp (Week 12 Slide 56)
         binding.btnWhatsapp.setOnClickListener {
             val offer = currentOffer ?: return@setOnClickListener
+            var cleanPhone = offer.phone.replace("[^0-9]".toRegex(), "")
+            if (cleanPhone.startsWith("0")) {
+                cleanPhone = "62" + cleanPhone.substring(1)
+            }
             val message = "Halo ${offer.merchant_name}, saya tertarik dengan paket SisaRasa: ${offer.title} (Rp ${offer.price}). Apakah masih tersedia?"
-            val waUrl = "https://api.whatsapp.com/send?phone=${offer.phone}&text=${Uri.encode(message)}"
+            val waUrl = "https://api.whatsapp.com/send?phone=$cleanPhone&text=${Uri.encode(message)}"
             val waIntent = Intent(Intent.ACTION_VIEW, Uri.parse(waUrl))
             val chooser = Intent.createChooser(waIntent, "Hubungi via WhatsApp")
             startActivity(chooser)
         }
 
-        // 3. Implicit Intent: Buka Lokasi Toko di Google Maps
         binding.btnMaps.setOnClickListener {
             val offer = currentOffer ?: return@setOnClickListener
             val query = "${offer.merchant_name}, ${offer.address}"
@@ -90,7 +90,6 @@ class DetailActivity : AppCompatActivity() {
             if (mapIntent.resolveActivity(packageManager) != null) {
                 startActivity(mapIntent)
             } else {
-                // Fallback buka Google Maps via browser jika app Maps tidak terinstall di emulator
                 val webMapIntent = Intent(
                     Intent.ACTION_VIEW,
                     Uri.parse("https://www.google.com/maps/search/?api=1&query=${Uri.encode(query)}")
@@ -123,7 +122,6 @@ class DetailActivity : AppCompatActivity() {
         return true
     }
 
-    // 4. Implicit Intent: Share Promo Paket (Week 12 Slide 20)
     private fun shareOffer() {
         val offer = currentOffer
         if (offer == null) {
@@ -188,17 +186,28 @@ class DetailActivity : AppCompatActivity() {
         binding.txtMerchantDetail.text = offer.merchant_name
         binding.txtPriceDetail.text = "Rp ${offer.price}"
 
+        if (!offer.is_available) {
+            binding.btnClaim.isEnabled = false
+            binding.btnClaim.text = "Paket Sudah Habis"
+        } else {
+            binding.btnClaim.isEnabled = true
+            binding.btnClaim.text = "Klaim Paket Sekarang"
+        }
+
         val halalLabel = if (offer.is_halal) "Halal" else "Non-Halal"
         val statusLabel = if (offer.is_available) "Tersedia" else "Habis"
         binding.txtMetaDetail.text = "${offer.category} • ${offer.pickup_method} • $halalLabel • $statusLabel"
 
-        Picasso.get()
-            .load(offer.image_url)
-            .placeholder(android.R.drawable.ic_menu_gallery)
-            .error(android.R.drawable.ic_menu_close_clear_cancel)
-            .into(binding.imgDetailHeader)
+        if (offer.image_url.isNotBlank()) {
+            Picasso.get()
+                .load(offer.image_url)
+                .placeholder(android.R.drawable.ic_menu_gallery)
+                .error(android.R.drawable.ic_menu_close_clear_cancel)
+                .into(binding.imgDetailHeader)
+        } else {
+            binding.imgDetailHeader.setImageResource(android.R.drawable.ic_menu_gallery)
+        }
 
-        // Siapkan isi 3 Tab Fragment
         var itemLines = ""
         if (offer.items.isNotEmpty()) {
             offer.items.forEach { item ->
@@ -255,6 +264,13 @@ class DetailActivity : AppCompatActivity() {
                 try {
                     val obj = JSONObject(response)
                     val msg = obj.getString("message")
+                    if (obj.getString("result") == "SUCCESS") {
+                        currentOffer?.is_available = false
+                        val halalLabel = if (currentOffer?.is_halal == true) "Halal" else "Non-Halal"
+                        binding.txtMetaDetail.text = "${currentOffer?.category} • ${currentOffer?.pickup_method} • $halalLabel • Habis"
+                        binding.btnClaim.isEnabled = false
+                        binding.btnClaim.text = "Sudah Diklaim"
+                    }
                     Snackbar.make(binding.rootDetail, msg, Snackbar.LENGTH_LONG).show()
                 } catch (e: Exception) {
                     e.printStackTrace()

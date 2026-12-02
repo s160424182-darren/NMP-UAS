@@ -3,7 +3,6 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
-    <!-- Material3 Light Palette (Tema Hijau Segar - Food Rescue) -->
     <color name="md_theme_light_primary">#2E6B3E</color>
     <color name="md_theme_light_onPrimary">#FFFFFF</color>
     <color name="md_theme_light_primaryContainer">#B0F3BA</color>

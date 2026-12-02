@@ -29,16 +29,24 @@ class OfferAdapter(
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val currentOffer = offers[position]
 
+        val halalLabel = if (currentOffer.is_halal) "Halal" else "Non-Halal"
+        val statusLabel = if (currentOffer.is_available) "Tersedia" else "Habis"
+
+        holder.binding.txtMeta.text = "${currentOffer.category} • ${currentOffer.pickup_method} • $halalLabel • $statusLabel"
         holder.binding.txtTitle.text = currentOffer.title
         holder.binding.txtMerchant.text = currentOffer.merchant_name
         holder.binding.txtPrice.text = "Rp ${currentOffer.price}"
         holder.binding.btnLikes.text = "${currentOffer.num_likes} LIKES"
 
-        Picasso.get()
-            .load(currentOffer.image_url)
-            .placeholder(android.R.drawable.ic_menu_gallery)
-            .error(android.R.drawable.ic_menu_close_clear_cancel)
-            .into(holder.binding.imgOffer)
+        if (currentOffer.image_url.isNotBlank()) {
+            Picasso.get()
+                .load(currentOffer.image_url)
+                .placeholder(android.R.drawable.ic_menu_gallery)
+                .error(android.R.drawable.ic_menu_close_clear_cancel)
+                .into(holder.binding.imgOffer)
+        } else {
+            holder.binding.imgOffer.setImageResource(android.R.drawable.ic_menu_gallery)
+        }
 
         holder.binding.btnLikes.setOnClickListener {
             val url = Config.BASE_URL + "set_likes.php"

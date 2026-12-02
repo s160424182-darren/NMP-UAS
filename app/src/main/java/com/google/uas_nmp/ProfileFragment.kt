@@ -40,7 +40,6 @@ class ProfileFragment : Fragment() {
             updateProfile()
         }
 
-        // Implicit Intent: Dial Customer Service
         binding.btnCallCS.setOnClickListener {
             val dialIntent = Intent(Intent.ACTION_DIAL)
             dialIntent.data = Uri.parse("tel:0312981000")
@@ -101,6 +100,7 @@ class ProfileFragment : Fragment() {
                         binding.txtEditPhone.setText(phone)
 
                         val claimsArr = user.getJSONArray("claims")
+                        binding.txtProfileEmail.text = "$email • ${claimsArr.length()} paket diselamatkan"
                         if (claimsArr.length() == 0) {
                             binding.txtClaimHistory.text = "Belum ada paket yang diklaim."
                         } else {

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:id="@+id/menuTop">
+        <item
+            android:id="@+id/drawerHome"
+            android:checkable="true"
+            android:checked="true"
+            android:icon="@drawable/ic_baseline_home_24"
+            android:title="Beranda" />
+        <item
+            android:id="@+id/drawerExplore"
+            android:checkable="true"
+            android:icon="@drawable/ic_baseline_explore_24"
+            android:title="Explore Paket" />
+        <item
+            android:id="@+id/drawerAddOffer"
+            android:icon="@android:drawable/ic_input_add"
+            android:title="Tambah Paket Surplus" />
+        <item
+            android:id="@+id/drawerProfile"
+            android:checkable="true"
+            android:icon="@drawable/outline_frame_person_24"
+            android:title="Profil Saya" />
+    </group>
+
+    <group android:id="@+id/menuBottom">
+        <item
+            android:id="@+id/drawerAbout"
+            android:icon="@android:drawable/ic_menu_info_details"
+            android:title="Tentang SisaRasa" />
+        <item
+            android:id="@+id/drawerLogout"
+            android:icon="@android:drawable/ic_lock_power_off"
+            android:title="Logout" />
+    </group>
+</menu>
