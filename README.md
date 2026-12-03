@@ -31,15 +31,7 @@
 
 ---
 
-## Struktur Direktori
 
-```text
-NMP-UAS/
-├── app/src/main/             # Source code aplikasi Android
-├── database/
-│   └── sisarasa_db.sql       # File skema dan data dummy database MySQL
-└── webservice/               # Endpoint PHP
-```
 
 ---
 
